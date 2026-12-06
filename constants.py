@@ -1,3 +1,4 @@
+# Written: 2024
 from enum import Enum
 
 class Chestplate(Enum):
