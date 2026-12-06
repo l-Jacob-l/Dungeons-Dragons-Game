@@ -2,7 +2,7 @@
 
 A turn-based fantasy adventure that runs in the terminal, written in Python. You play a traveler on the way to the castle of riches. You fight a goblin and then a dragon, using 20-sided dice rolls to decide every move.
 
-**Written:** 2025 (uploaded to GitHub later; see the commit history for the upload date)
+**Written:** 2022 (uploaded to GitHub later; see the commit history for the upload date)
 
 ## What it does
 - **Dice combat:** each turn you pick Attack, Befriend, Heal, or Inventory, and a d20 roll decides how it goes. That can be anything from hitting yourself on a 1 to wiping out the enemy on a 20. Enemies roll back, and the dragon always rolls 10–20.
