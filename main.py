@@ -40,10 +40,28 @@ def inventory():
     print('******************')
     if delay == 'y':
         time.sleep(1)
+    if len(inv) == 0:
+        print('Your inventory is empty')
+        return
     print('Which item would you like to use/equip (Enter Number):')
     if delay == 'y':
         time.sleep(1)
-    input()
+    pick = input()
+    if not pick.isdigit() or int(pick) < 1 or int(pick) > len(inv):
+        print('Invalid choice')
+        return
+    item = inv[int(pick) - 1]
+    heals = {'LVL 1 HEAL POTION': 3, 'LVL 2 HEAL POTION': 6, 'LVL 3 HEAL POTION': 10}
+    if item in heals:
+        hp[Name] = hp[Name] + heals[item]
+        if hp[Name] > hp_max[Name]:
+            hp_max[Name] = hp[Name]
+        inv.remove(item)
+        invCount.pop()
+        print(f'You drink the {item}')
+        print('Your hp = ' + str(int(hp[Name])) + '/' + str(int(hp_max[Name])))
+    else:
+        print(f'** Equipped {item} **')
     
 
 def attack():
@@ -314,15 +332,15 @@ def friend():
                 time.sleep(1)
 
 def Shop():
-            global InShop, delay
+            global InShop, delay, gold
             while InShop == True:
                 print('Shopkeeper: "WOULD YOU LIKE TO VIEW (P)OTIONS, (W)EAPONS, OR GO (E)XIT THE SHOP?" (use caps)')
                 shopView = input()
                 if delay == 'y':
                     time.sleep(1)
-                if shopView == ('E' or 'EXIT'):
+                if shopView in ('E', 'EXIT'):
                     InShop = False
-                if shopView == ('W' or 'WEAPONS'):
+                if shopView in ('W', 'WEAPONS'):
                     wView = True
                     while wView == True: 
                         print('Shopkeeper: "WOULD YOU LIKE TO VIEW (S)WORDS, (M)ACES OR GO (B)ACK?" (use caps)')
@@ -355,6 +373,7 @@ def Shop():
                                     time.sleep(1)
                                 if hplvl == '1':
                                     if gold - 3 >= 0:
+                                        gold -= 3
                                         print('*** one WOODEN SWORD added to inventory ***')
                                         inv.append('WOODEN SWORD')
                                         invCount.append(len(inv))
@@ -366,6 +385,7 @@ def Shop():
                                             time.sleep(1)
                                 if hplvl == '2':
                                     if gold - 5 >= 0:
+                                        gold -= 5
                                         print('*** one IRON SWORD added to inventory ***')
                                         inv.append('IRON SWORD')
                                         invCount.append(len(inv))
@@ -377,6 +397,7 @@ def Shop():
                                             time.sleep(1)
                                 if hplvl == '3':
                                     if gold - 11 >= 0:
+                                        gold -= 11
                                         print('*** one DIAMOND SWORD added to inventory ***')
                                         inv.append('DIAMOND SWORD')
                                         invCount.append(len(inv))
@@ -411,6 +432,7 @@ def Shop():
                                     time.sleep(1)
                                 if hplvl == '1':
                                     if gold - 5 >= 0:
+                                        gold -= 5
                                         print('*** one WOODEN MACE added to inventory ***')
                                         inv.append('WOODEN MACE')
                                         invCount.append(len(inv))
@@ -422,6 +444,7 @@ def Shop():
                                             time.sleep(1)
                                 if hplvl == '2':
                                     if gold - 8 >= 0:
+                                        gold -= 8
                                         print('*** one IRON MACE added to inventory ***')
                                         inv.append('IRON MACE')
                                         invCount.append(len(inv))
@@ -432,7 +455,8 @@ def Shop():
                                         if delay == 'y':
                                             time.sleep(1)
                                 if hplvl == '3' :
-                                    if gold - 1 >= 0:
+                                    if gold - 12 >= 0:
+                                        gold -= 12
                                         print('*** one DIAMOND MACE added to inventory ***')
                                         inv.append('DIAMOND MACE')
                                         invCount.append(len(inv))
@@ -444,7 +468,7 @@ def Shop():
                                             time.sleep(1)
                                 mView = False
                         wView = False
-                if shopView == ('P' or 'POTIONS'):
+                if shopView in ('P', 'POTIONS'):
                     pView = True
                     while pView == True:
                         print('Shopkeeper: "WOULD YOU LIKE TO VIEW (H)EAL POTIONS OR (S)TRENGTH POTIONS?" (use caps)')
@@ -474,6 +498,7 @@ def Shop():
                                     time.sleep(1)
                                 if hplvl == '1':
                                     if gold - 1 >= 0:
+                                        gold -= 1
                                         print('*** one LVL 1 HEAL POTION added to inventory ***')
                                         inv.append('LVL 1 HEAL POTION')
                                         invCount.append(len(inv))
@@ -485,6 +510,7 @@ def Shop():
                                             time.sleep(1)
                                 if hplvl == '2':
                                     if gold - 3 >= 0:
+                                        gold -= 3
                                         print('*** one LVL 2 HEAL POTION added to inventory ***')
                                         inv.append('LVL 2 HEAL POTION')
                                         invCount.append(len(inv))
@@ -495,7 +521,8 @@ def Shop():
                                         if delay == 'y':
                                             time.sleep(1)
                                 if hplvl == '3':
-                                    if gold - 5 >= 0:  
+                                    if gold - 5 >= 0:
+                                        gold -= 5
                                         print('*** one LVL 3 HEAL POTION added to inventory ***')
                                         inv.append('LVL 3 HEAL POTION')
                                         invCount.append(len(inv))
@@ -530,6 +557,7 @@ def Shop():
                                     time.sleep(1)
                                 if hplvl == '1':
                                     if gold - 1 >= 0:
+                                        gold -= 1
                                         print('*** one LVL 1 STRENGTH POTION added to inventory ***')
                                         inv.append('LVL 1 STRENGTH POTION')
                                         invCount.append(len(inv))
@@ -541,6 +569,7 @@ def Shop():
                                             time.sleep(1)
                                 if hplvl == '2':
                                     if gold - 3 >= 0:
+                                        gold -= 3
                                         print('*** one LVL 2 STRENGTH POTION added to inventory ***')
                                         inv.append('LVL 2 STRENGTH POTION')
                                         invCount.append(len(inv))
@@ -552,6 +581,7 @@ def Shop():
                                             time.sleep(1)
                                 if hplvl == '3':
                                     if gold - 5 >= 0:
+                                        gold -= 5
                                         print('*** one LVL 3 STRENGTH POTION added to inventory ***')
                                         inv.append('LVL 3 STRENGTH POTION')
                                         invCount.append(len(inv))
@@ -723,7 +753,7 @@ else:
             attack()
         if choice == 'heal' or choice == 'Heal' or choice == '3':
             heal()
-        if choice == 'friend' or choice == 'Friend' or choice == '2':
+        if choice == 'befriend' or choice == 'Befriend' or choice == 'friend' or choice == 'Friend' or choice == '2':
             friend()
         if drag == True:
             if hp['dragon'] >= 1:
