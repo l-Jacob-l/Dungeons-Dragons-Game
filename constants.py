@@ -1,0 +1,28 @@
+from enum import Enum
+
+class Chestplate(Enum):
+    LEATHER_TUNIC = 'Leather Tunic'
+    FIREFORGED_CHESTPLATE = 'Fireforged Chestplate'
+
+class Helmet(Enum):
+    LEATHER_CAP = 'Leather Cap'
+    FIREFORGED_HELEMET = 'Fireforged Helmet'
+
+class Weapon(Enum):
+    GREAT_DAGGER = 'GREAT DAGGER'
+    DIAMOND_MACE = 'DIAMOND MACE'
+    IRON_MACE = 'IRON MACE'
+    WOODEN_MACE = 'WOODEN MACE'
+    WOODEN_SWORD = 'WOODEN SWORD'
+    IRON_SWORD = 'IRON SWORD'
+    DIAMOND_SWORD = 'DIAMOND SWORD'
+    CHARRED_GREATSWORD = 'Charred Greatsword'
+
+class Potions(Enum):
+    LVL_1_STRENGTH_POTION = 'LVL 1 STRENGTH POTION'
+    LVL_2_STRENGTH_POTION = 'LVL 2 STRENGTH POTION'
+    LVL_3_STRENGTH_POTION = 'LVL 3 STRENGTH POTION'
+    LVL_1_HEAL_POTION = 'LVL 1 HEAL POTION'
+    LVL_2_HEAL_POTION = 'LVL 2 HEAL POTION'
+    LVL_3_HEAL_POTION = 'LVL 3 HEAL POTION'
+
